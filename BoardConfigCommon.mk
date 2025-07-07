@@ -22,7 +22,10 @@ TARGET_NO_BOOTLOADER := true
 
 # Platform
 TARGET_BOARD_PLATFORM := msm8937
+
+# Broken rules
 BUILD_BROKEN_DUP_RULES := true
+PRODUCT_ENFORCE_VINTF_MANIFEST_OVERRIDE := true
 
 # Architecture
 TARGET_ARCH := arm64
