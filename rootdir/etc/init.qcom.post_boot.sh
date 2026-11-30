@@ -234,7 +234,9 @@ function configure_zram_parameters() {
     # For >=2GB Non-Go device, size = 1GB
     # And enable lz4 zram compression for Go targets.
 
-    if [ "$low_ram" == "true" ]; then
+    # Only when the kernel offers lz4: this kernel's zram accepts any name
+    # and then fails every disksize write.
+    if [ "$low_ram" == "true" ] && grep -q lz4 /sys/block/zram0/comp_algorithm; then
         echo lz4 > /sys/block/zram0/comp_algorithm
     fi
 
