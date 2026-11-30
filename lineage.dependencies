@@ -1,6 +1,6 @@
 [
   {
-    "repository": "android_device_lenovo_tb-common",
-    "target_path": "device/lenovo/tb-common"
+    "repository": "android_kernel_lenovo_TBX304",
+    "target_path": "kernel/lenovo/TBX304"
   }
 ]
