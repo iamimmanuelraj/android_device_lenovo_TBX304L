@@ -1,0 +1,9 @@
+# msm8917: one cluster of 4 cores. Android creates every cpuset with all
+# CPUs; keep background work on fewer cores than the app in front.
+on boot
+    write /dev/cpuset/top-app/cpus 0-3
+    write /dev/cpuset/foreground/cpus 0-3
+    write /dev/cpuset/camera-daemon/cpus 0-3
+    write /dev/cpuset/system-background/cpus 0-2
+    write /dev/cpuset/background/cpus 0-1
+    write /dev/cpuset/restricted/cpus 0-1
