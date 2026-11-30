@@ -51,6 +51,8 @@ PRODUCT_COPY_FILES += \
 # Sensors: the ADSP only finds the BMA255 accelerometer and the SX9310 SAR
 # sensor, plus the GPIO hall switch; no compass, gyroscope, light or proximity
 TB_OPTIONAL_SENSORS :=
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/permissions/tbx304-hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/tbx304-hardware.xml
 
 # Inherit from tb-common
 $(call inherit-product, device/lenovo/tb-common/tb.mk)

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The core feature lists (handheld, go_handheld, tablet) all declare a
+     compass, but the TB-X304 has no magnetometer. -->
+<permissions>
+    <unavailable-feature name="android.hardware.sensor.compass" />
+</permissions>
