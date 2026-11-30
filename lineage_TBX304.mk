@@ -19,7 +19,7 @@ TARGET_SCREEN_HEIGHT := 800
 TARGET_SCREEN_WIDTH := 1280
 
 # Android Go (2 GB RAM). PRODUCT_TYPE has to be set before the LineageOS
-# common config so it picks the Go launcher; tb-common also uses it for the
+# common config so it picks the Go launcher; device.mk also uses it for the
 # Go heap and the Go core hardware features.
 PRODUCT_TYPE := go
 $(call inherit-product, $(SRC_TARGET_DIR)/product/go_defaults.mk)
