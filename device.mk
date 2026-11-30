@@ -44,5 +44,9 @@ PRODUCT_COPY_FILES += \
 # Vendor properties
 -include $(LOCAL_PATH)/vendor_prop.mk
 
+# Sensors: the ADSP only finds the BMA255 accelerometer and the SX9310 SAR
+# sensor, plus the GPIO hall switch; no compass, gyroscope, light or proximity
+TB_OPTIONAL_SENSORS :=
+
 # Inherit from tb-common
 $(call inherit-product, device/lenovo/tb-common/tb.mk)
