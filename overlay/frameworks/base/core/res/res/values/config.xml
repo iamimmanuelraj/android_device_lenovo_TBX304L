@@ -333,4 +333,9 @@
          declared so mobile data settings remain available on Android 11. -->
     <bool name="config_voice_capable">false</bool>
     <bool name="config_sms_capable">true</bool>
+
+    <!-- Android Go leaves out android.software.app_widgets, so AppWidgetService does not
+         start and AOSP Messaging crashes on every SMS with a null AppWidgetManager. Run the
+         service without declaring the feature: launchers still offer no widgets (as on Go). -->
+    <bool name="config_enableAppWidgetService">true</bool>
 </resources>
