@@ -338,4 +338,10 @@
          start and AOSP Messaging crashes on every SMS with a null AppWidgetManager. Run the
          service without declaring the feature: launchers still offer no widgets (as on Go). -->
     <bool name="config_enableAppWidgetService">true</bool>
+
+    <!-- Single-user device, as AOSP and Android Go ship it (LineageOS's common overlay turns
+         on up to 4 users). One user means no Users page, no user switcher, no guest and no
+         way for apps to create users; Go already has no managed (work) profiles. -->
+    <bool name="config_enableMultiUserUI">false</bool>
+    <integer name="config_multiuserMaximumUsers">1</integer>
 </resources>
