@@ -28,7 +28,6 @@
  */
 
 #include <stdlib.h>
-#include <android-base/properties.h>
 #define _REALLY_INCLUDE_SYS__SYSTEM_PROPERTIES_H_
 #include <sys/_system_properties.h>
 #include <stdio.h>
@@ -37,8 +36,6 @@
 #include "vendor_init.h"
 #include "property_service.h"
 
-#define PROP_BOOT_BASEBAND "ro.boot.baseband"
-using android::base::GetProperty;
 
 void property_override(char const prop[], char const value[])
 {
@@ -60,25 +57,14 @@ void property_override_dual(char const system_prop[], char const vendor_prop[], 
 
 static void set_fingerprint()
 {
-	std::string baseband = GetProperty(PROP_BOOT_BASEBAND, "");
-	if (baseband == "apq") {
-		property_override("ro.build.description", "hq_msm8917-user 8.1.0 OPM1.171019.026 966 release-keys");
-		property_override("ro.build.product", "hq_msm8917");
-		property_override_dual("ro.product.device", "ro.vendor.product.device", "X304F");
-		property_override_dual("ro.system.build.fingerprint", "ro.vendor.build.fingerprint", "Lenovo/LenovoTB-X304F/X304F:8.1.0/OPM1.171019.026/S001016_190329_ROW:user/release-keys");
-		property_override_dual("ro.product.model", "ro.vendor.product.model", "Lenovo TB-X304F");
-		property_override("persist.vendor.dpm.feature", "0");
-		//for installing stock OTA with TWRP
-		property_override("ro.product.ota.model", "LenovoTB4-X304F_ROW");
-    } else if(baseband == "msm") {
-		property_override("ro.build.description", "hq_msm8917-user 8.1.0 OPM1.171019.026 1418 release-keys");
-		property_override("ro.build.product", "hq_msm8917");
-		property_override_dual("ro.product.device", "ro.vendor.product.device", "X304L");
-		property_override_dual("ro.system.build.fingerprint", "ro.vendor.build.fingerprint", "Lenovo/LenovoTB-X304L/X304L:8.1.0/OPM1.171019.026/S001017_190709_ROW:user/release-keys");
-		property_override_dual("ro.product.model", "ro.vendor.product.model", "Lenovo TB-X304L");
-		//for installing stock OTA with TWRP
-		property_override("ro.product.ota.model", "LenovoTB4-X304L_ROW");
-	}
+	/* TB-X304L (LTE) only: report the stock names so stock OTAs and apps see the real model. */
+	property_override("ro.build.description", "hq_msm8917-user 8.1.0 OPM1.171019.026 1418 release-keys");
+	property_override("ro.build.product", "hq_msm8917");
+	property_override_dual("ro.product.device", "ro.vendor.product.device", "X304L");
+	property_override_dual("ro.system.build.fingerprint", "ro.vendor.build.fingerprint", "Lenovo/LenovoTB-X304L/X304L:8.1.0/OPM1.171019.026/S001017_190709_ROW:user/release-keys");
+	property_override_dual("ro.product.model", "ro.vendor.product.model", "Lenovo TB-X304L");
+	//for installing stock OTA with TWRP
+	property_override("ro.product.ota.model", "LenovoTB4-X304L_ROW");
 }
 
 void vendor_load_properties()

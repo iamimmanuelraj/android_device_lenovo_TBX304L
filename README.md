@@ -1,6 +1,7 @@
 Copyright 2019 - The LineageOS Project
 
-Device configuration for the Lenovo Tab 4 10 (TB-X304F/L), codename TBX304.
+Device configuration for the Lenovo Tab 4 10 LTE (TB-X304L), codename TBX304.
+The Wi-Fi model (TB-X304F) is not supported.
 
 | Basic | Spec sheet |
 | --- | --- |
