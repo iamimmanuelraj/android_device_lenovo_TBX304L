@@ -58,10 +58,10 @@ void property_override_dual(char const system_prop[], char const vendor_prop[], 
 static void set_fingerprint()
 {
 	/* TB-X304L (LTE) only: report the stock names so stock OTAs and apps see the real model. */
-	property_override("ro.build.description", "hq_msm8917-user 8.1.0 OPM1.171019.026 1418 release-keys");
+	property_override("ro.build.description", "hq_msm8917-user 8.1.0 OPM1.171019.026 27 release-keys");
 	property_override("ro.build.product", "hq_msm8917");
 	property_override_dual("ro.product.device", "ro.vendor.product.device", "X304L");
-	property_override_dual("ro.system.build.fingerprint", "ro.vendor.build.fingerprint", "Lenovo/LenovoTB-X304L/X304L:8.1.0/OPM1.171019.026/S001017_190709_ROW:user/release-keys");
+	property_override_dual("ro.system.build.fingerprint", "ro.vendor.build.fingerprint", "Lenovo/LenovoTB-X304L/X304L:8.1.0/OPM1.171019.026/S001018_221025_ROW:user/release-keys");
 	property_override_dual("ro.product.model", "ro.vendor.product.model", "Lenovo TB-X304L");
 	//for installing stock OTA with TWRP
 	property_override("ro.product.ota.model", "LenovoTB4-X304L_ROW");
