@@ -3,3 +3,10 @@ binder_use(mm-qcamerad);
 allow mm-qcamerad sensorservice_service:service_manager find;
 
 allow mm-qcamerad system_server:unix_stream_socket { read write };
+
+# camera_prop only holds the daemon's debug-log switches
+# (persist.vendor.camera.dbglog, persist.vendor.camera.debug.logfile). Let it
+# read them on user builds too; setting them stays a userdebug-only feature
+# (CAF's EZTune block), so do not log the refused writes.
+get_prop(mm-qcamerad, camera_prop)
+dontaudit mm-qcamerad property_socket:sock_file write;
