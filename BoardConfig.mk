@@ -241,6 +241,8 @@ TARGET_RECOVERY_DEVICE_MODULES := libinit_lenovo_tbx304l
 
 # Kernel
 TARGET_KERNEL_CONFIG := lineageos_tbx304l_defconfig
+# The build sandbox makes the kernel report nobody@android-build; name the real builder
+TARGET_KERNEL_ADDITIONAL_FLAGS := KBUILD_BUILD_USER=iamimmanuelraj KBUILD_BUILD_HOST=immanuelraj.dev
 
 # Partitions
 BOARD_SYSTEMIMAGE_PARTITION_SIZE := 4080218112
