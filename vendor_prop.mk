@@ -112,7 +112,6 @@ PRODUCT_PROPERTY_OVERRIDES += \
 # One nano-SIM slot (single SIM, or SIM + microSD); stock runs ssss.
 PRODUCT_PROPERTY_OVERRIDES += \
     rild.libpath=/vendor/lib64/libril-qc-qmi-1.so \
-    rild.libargs=-d /dev/smd0 \
     ril.subscription.types=NV,RUIM \
     ro.telephony.default_network=22,20 \
     telephony.lteOnCdmaDevice=1 \

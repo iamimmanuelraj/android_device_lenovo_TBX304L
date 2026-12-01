@@ -59,6 +59,10 @@ PRODUCT_ENFORCE_RRO_TARGETS := \
 # Device is a Tablet
 PRODUCT_CHARACTERISTICS := tablet
 
+# Data-only like stock: no dialer
+PRODUCT_PACKAGES += \
+    RemovePackages
+
 # AAPT
 PRODUCT_AAPT_CONFIG := normal
 
