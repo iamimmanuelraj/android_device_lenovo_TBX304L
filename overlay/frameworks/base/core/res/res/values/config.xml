@@ -327,4 +327,10 @@
 
     <!-- Stock TB-X304L: safe headphone volume at index 11 of 15. -->
     <integer name="config_safe_media_volume_index">11</integer>
+
+    <!-- Stock TB-X304L is a data-only tablet: no voice calls (config_voice_capable
+         false in stock framework-res), SMS stays on. The telephony features stay
+         declared so mobile data settings remain available on Android 11. -->
+    <bool name="config_voice_capable">false</bool>
+    <bool name="config_sms_capable">true</bool>
 </resources>
