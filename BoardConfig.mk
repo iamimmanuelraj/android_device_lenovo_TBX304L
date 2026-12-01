@@ -245,7 +245,9 @@ TARGET_KERNEL_CONFIG := lineageos_tbx304l_defconfig
 TARGET_KERNEL_ADDITIONAL_FLAGS := KBUILD_BUILD_USER=iamimmanuelraj KBUILD_BUILD_HOST=immanuelraj.dev
 
 # Partitions
-BOARD_SYSTEMIMAGE_PARTITION_SIZE := 4080218112
+# the real size of the system partition (GPT: 4 GiB). Verified boot puts the verity table and FEC at the
+# partition end, so this must match the partition, not just fit the image
+BOARD_SYSTEMIMAGE_PARTITION_SIZE := 4294967296
 BOARD_USERDATAIMAGE_PARTITION_SIZE := 9921059840 # 9921076224 - 16384
 
 # Power
