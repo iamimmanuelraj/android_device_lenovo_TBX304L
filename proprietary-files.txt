@@ -5,21 +5,21 @@ vendor/lib/libfastcvadsp_stub.so|6b50fd7d53811b51e06fedd87c12a794d0c2f645
 vendor/lib64/libadsp_default_listener.so|f7ea94537c66dfa11e1235064d43c8f56c3b3c51
 vendor/lib64/libadsprpc.so|fe4a7c28a2284ab95c068ad3ffaf256705cf9a02
 
-# Audio - from tissot - PKQ1.180917.001.V10.0.4.0.PDHMIXM
-vendor/lib/libacdb-fts.so|f140cc5c13855f411d9b944316828b42dd6b7d75
-vendor/lib/libacdbloader.so|52fb25441a742d744f6574d1065ae1b822769c48
-vendor/lib/libacdbrtac.so|8a469a26ed1ecff8e22ee141d98bde97513a6212
-vendor/lib/libadiertac.so|e8e2c208abafc6d6c34717aee3d822bfb3a23f76
-vendor/lib/libadm.so|01e2316dfa1afcb000984e9f68903ba6a1220159
-vendor/lib/libaudcal.so|5a6b0fa75e274b07f2dabdcc7381879e1a59898c
-vendor/lib/soundfx/libqcbassboost.so|0a730813a7335208a5368f48de4790abda536c59
-vendor/lib/soundfx/libqcreverb.so|3cbf222a205e4ccbe812fc69d580abd2237e64d5
-vendor/lib/soundfx/libqcvirt.so|8f60a539fe18de5944d5f1dcd6d0ec5e56b336ea
-vendor/lib64/libacdb-fts.so|1a298a90fe8007fe1a3b352ff7d19ae73734f3cc
-vendor/lib64/libacdbloader.so|2ecf30ba0171aab7fdc720446238d48048cf6b7e
-vendor/lib64/libacdbrtac.so|c44ff9b9aa63e34ca1b77a5f0bfb6a5e50585048
-vendor/lib64/libadiertac.so|aeaf6f057d26acf342609c714213e1c9b3409774
-vendor/lib64/libaudcal.so|96c43cbe0ac304ea128def709d7f3ea99db7f260
+# Audio - from stock TB-X304L S001018_221025_ROW
+vendor/lib/libacdb-fts.so|d4da63e9fac0d52ba0ab799b0461cc349dca9f79
+vendor/lib/libacdbloader.so|04cc4565c510de2817a6f817a1da4ccc76f5abbd
+vendor/lib/libacdbrtac.so|66784c14e9e4e5c9495712da44b777918b36e245
+vendor/lib/libadiertac.so|1fb94dd4fa8862c299d1db21a9b219107b8bb919
+vendor/lib/libadm.so|9d7fa54689e7ce1b3191a448c1063360cbc68c40
+vendor/lib/libaudcal.so|3511bbacebd44b82c5362ee86fa0413d5f01eab7
+vendor/lib/soundfx/libqcbassboost.so|b8d864e21ba482bb9ef06a845ab4c1cb5cd429ca
+vendor/lib/soundfx/libqcreverb.so|f419ff29d75eb64647b69a6058c2c3aa362eaecd
+vendor/lib/soundfx/libqcvirt.so|dbe736ca59c3ab4ff1269b1986a0ad8829249c7d
+vendor/lib64/libacdb-fts.so|b8df356948e568b3d6043312f41371e3b58c053b
+vendor/lib64/libacdbloader.so|5248d880474dd20834ef6dd11cf8da6b3c9a03a4
+vendor/lib64/libacdbrtac.so|fbd9a435972b02867e409546f368a44a0a1e0641
+vendor/lib64/libadiertac.so|f10ab882d412ff21043715f5c8f5c5469faceb26
+vendor/lib64/libaudcal.so|4287763932238af693735590bca6ad2ee881b881
 
 # Bluetooth - from daisy QKQ1.191002.002/V11.0.2.0.QDLMIXM
 vendor/bin/hw/android.hardware.bluetooth@1.0-service-qti|378ad8ce95651b4bf81ad73aaffbdf0666c55432
