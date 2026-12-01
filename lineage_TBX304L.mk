@@ -44,6 +44,12 @@ ifeq ($(WITH_GMS),true)
 $(call inherit-product, vendor/gapps/arm64/arm64-vendor.mk)
 endif
 
+# Updater: our own OTA feed (aosp.immanuelraj.dev), one per variant so a GApps tablet is never
+# offered the Vanilla zip. Non-ro properties are capped at 91 bytes; this one is 74.
+TBX304L_OTA_VARIANT := $(if $(filter true,$(WITH_GMS)),gapps,vanilla)
+PRODUCT_SYSTEM_EXT_PROPERTIES += \
+    lineage.updater.uri=https://aosp.immanuelraj.dev/ota/{device}/lineageos-18/{type}-$(TBX304L_OTA_VARIANT).json
+
 # Device identifier. This must come after all inclusions
 PRODUCT_NAME := lineage_TBX304L
 PRODUCT_DEVICE := TBX304L
