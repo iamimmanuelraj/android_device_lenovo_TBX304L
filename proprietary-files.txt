@@ -799,6 +799,10 @@ vendor/bin/hw/vendor.dolby.hardware.dms@1.0-service|fc0ae08171717841c87d0c4767c7
 vendor/etc/init/vendor.dolby.hardware.dms@1.0-service.rc|f1e9a1751edc00e9752bc66655962035f5c7932d
 vendor/lib/libdlbdapstorage.so|e58e86507163f3d77ba0c92bc819c3973c21d8d1
 vendor/lib/libdlbdsservice.so|cca472d471ba81dbf033e172b6a4dfcf1fa0aa0a
+# libdlbmemoryservice.so (both arches) is patched to need libstagefright_foundation-v27.so:
+# its EventHandler uses ALooper/AMessage with the Android 8.1 ABI and crashed the Dolby
+# service on R's library. -v27 = prebuilts/vndk/v27 libstagefright_foundation.so
+# (arm64-armv8-a and arm-armv7-a-neon) with SONAME set to libstagefright_foundation-v27.so.
 vendor/lib/libdlbmemoryservice.so|79c860e61c3dff8749545d4c40ecdfc53039485e
 vendor/lib/soundfx/libswdap.so|ebbc22a6d68961d21e3637e19ae190a4520c7e86
 vendor/lib/vendor.dolby.hardware.dms@1.0-impl.so|2a01eebb3caccb16b707efb9cefd38531480f130
