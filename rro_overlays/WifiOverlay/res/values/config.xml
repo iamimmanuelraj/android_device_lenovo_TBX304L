@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 The LineageOS Project
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Default hotspot name (Android appends _<random number>), like the
+         device name in Settings instead of AOSP's "AndroidAP" -->
+    <string name="wifi_tether_configure_ssid_default" translatable="false">Lenovo TB-X304L</string>
+</resources>
