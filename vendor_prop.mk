@@ -44,12 +44,14 @@ PRODUCT_PROPERTY_OVERRIDES += \
     persist.vendor.cne.feature=1
 
 # Display
+# Vulkan stays off: the shipped vulkan.msm8937.so does not load here (no
+# physical device), although stock declared Vulkan 1.0.3. GLES 3.0 is set by
+# init.qcom.early_boot.sh. No UBWC: the Adreno 308 has none (stock sets none).
 PRODUCT_PROPERTY_OVERRIDES += \
-    debug.gralloc.enable_fb_ubwc=1 \
     debug.sf.enable_hwc_vds=1 \
-    setprop vendor.opengles.version=196608 \
-    setprop persist.graphics.vulkan.disable=true \
-    ro.vendor.display.cabl=0
+    persist.graphics.vulkan.disable=true \
+    ro.vendor.display.cabl=0 \
+    vendor.display.enable_default_color_mode=1
 
 # DRM
 PRODUCT_PROPERTY_OVERRIDES += \
@@ -68,13 +70,13 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_PROPERTY_OVERRIDES += \
     debug.egl.hw=0 \
     debug.hwui.use_buffer_age=false \
-    vendor.gralloc.enable_fb_ubwc=1 \
     debug.sf.hw=0 \
     debug.sf.latch_unsignaled=1 \
     debug.sf.recomputecrop=0 \
     dev.pm.dyn_samplingrate=1 \
     persist.demo.hdmirotationlock=false \
     persist.hwc.enable_vds=1 \
+    persist.debug.wfd.enable=1 \
     persist.sys.wfd.virtual=0 \
     sdm.debug.disable_rotator_split=1 \
     vendor.display.disable_skip_validate=1 \
@@ -107,10 +109,15 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.vendor.extension_library=libqti-perfd-client.so
 
 # Radio
+# One nano-SIM slot (single SIM, or SIM + microSD); stock runs ssss.
 PRODUCT_PROPERTY_OVERRIDES += \
     rild.libpath=/vendor/lib64/libril-qc-qmi-1.so \
-    persist.radio.apm_sim_not_pwdn=1 \
-    persist.radio.multisim.config=dsds \
+    rild.libargs=-d /dev/smd0 \
+    ril.subscription.types=NV,RUIM \
+    ro.telephony.default_network=22,20 \
+    telephony.lteOnCdmaDevice=1 \
+    persist.vendor.radio.apm_sim_not_pwdn=1 \
+    persist.radio.multisim.config=ssss \
     ro.telephony.call_ring.multiple=false \
     persist.vendor.radio.custom_ecc=1 \
     persist.vendor.radio.rat_on=combine \

@@ -1,26 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+     TB-X304L (MSM8917, 4x Cortex-A53 in one cluster).
+
+     Screen and CPU idle values are Lenovo's stock S001018 power_profile.
+     Stock used the pre-Android-O cpu.speeds/cpu.active arrays, which Android 11
+     ignores, and a 200 MHz - 1.21 GHz table this kernel does not have. The
+     cluster format below uses the kernel's real steps (scaling_available_frequencies
+     960000 1094400 1248000 1401000); the per-step currents are stock's values
+     interpolated (960 MHz) or extrapolated (1248/1401 MHz) onto these steps.
+     They are estimates, not measurements.
+     Battery: 7000 mAh (Lenovo spec; the fuel gauge reports 7048 mAh design).
+     Stock's 2000 mAh was wrong.
+-->
 <device name="Android">
     <item name="screen.on">63</item>
     <item name="screen.full">261</item>
-    <array name="cpu.speeds">
-        <value>200000</value>
-        <value>499200</value>
-        <value>533333</value>
-        <value>800000</value>
-        <value>998400</value>
-        <value>1094400</value>
-        <value>1209600</value>
-    </array>
-    <array name="cpu.active">
-        <value>151</value>
-        <value>169</value>
-        <value>177</value>
-        <value>195</value>
-        <value>259</value>
-        <value>307</value>
-        <value>353</value>
-    </array>
-    <item name="cpu.awake">1.6</item>
+    <item name="cpu.suspend">1.6</item>
     <item name="cpu.idle">1.6</item>
+    <array name="cpu.clusters.cores">
+        <value>4</value>
+    </array>
+    <array name="cpu.core_speeds.cluster0">
+        <value>960000</value>
+        <value>1094400</value>
+        <value>1248000</value>
+        <value>1401000</value>
+    </array>
+    <array name="cpu.core_power.cluster0">
+        <value>247</value>
+        <value>307</value>
+        <value>368</value>
+        <value>429</value>
+    </array>
     <item name="battery.capacity">7000</item>
 </device>
