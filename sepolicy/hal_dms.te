@@ -17,6 +17,8 @@ binder_call(hal_dms_server, hal_dms_client)
 
 # The DAP effect (libswdap) runs in audioserver and talks to the service
 hal_client_domain(audioserver, hal_dms)
+# On R the effect (libswdap) runs in the audio HAL process, not audioserver.
+hal_client_domain(hal_audio_default, hal_dms)
 
 # Default tunings: /system/etc/dolby/dax-default.xml
 allow hal_dms_default system_file:dir r_dir_perms;
