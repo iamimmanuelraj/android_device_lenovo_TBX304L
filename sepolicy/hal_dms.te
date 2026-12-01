@@ -27,3 +27,8 @@ allow hal_dms_default system_file:file r_file_perms;
 # Settings database: /data/misc/media/dax_sqlite3.db
 allow hal_dms_default media_data_file:dir rw_dir_perms;
 allow hal_dms_default media_data_file:file create_file_perms;
+
+# daxenabler registers with the service as its DAX client (type 3), like stock
+# (kept here: the hal_dms attributes must be declared before use)
+hwbinder_use(daxenabler)
+hal_client_domain(daxenabler, hal_dms)

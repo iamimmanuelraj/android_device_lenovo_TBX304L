@@ -17,6 +17,7 @@ cc_binary {
         "libaudiofoundation",
         "libbinder",
         "libcutils",
+        "libhidlbase",
         "liblog",
         "libutils",
     ],
