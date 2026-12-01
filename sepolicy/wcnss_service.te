@@ -5,3 +5,7 @@ r_dir_file(wcnss_service, wifi_data_file)
 set_prop(wcnss_service, wifi_prop);
 
 allow wcnss_service wifi_data_file:file rw_file_perms;
+
+# writes its config/MAC files into /data/vendor/wifi
+allow wcnss_service wifi_data_file:dir rw_dir_perms;
+allow wcnss_service wifi_data_file:file create_file_perms;

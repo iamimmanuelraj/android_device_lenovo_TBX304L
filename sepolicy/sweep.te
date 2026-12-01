@@ -1,0 +1,18 @@
+# Fixes from the b37 boot-log sweep (denials that affect function)
+
+# Audio HAL lists /sys/class (sound card / switch nodes)
+allow hal_audio_default sysfs:dir r_dir_perms;
+
+# thermal-engine reads the GPU (kgsl) sysfs for GPU temperature mitigation
+allow thermal-engine sysfs:dir r_dir_perms;
+
+# vold tunes read_ahead_kb on the eMMC host
+allow vold sysfs_mmc_host:file w_file_perms;
+
+# Telephony (radio) uses the QTI data factory HAL served by cnd
+allow radio hal_datafactory_hwservice:hwservice_manager find;
+binder_call(radio, cnd)
+binder_call(cnd, radio)
+
+# HWUI/boot animation probe the Adreno clock; nothing uses the value
+dontaudit { appdomain bootanim } vendor_sysfs_kgsl_gpuclk:file r_file_perms;
