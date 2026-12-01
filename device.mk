@@ -22,6 +22,12 @@ DEVICE_PACKAGE_OVERLAYS += \
 # AAPT
 PRODUCT_AAPT_PREF_CONFIG := mdpi
 
+# Verified boot 1.0, like stock: boot and recovery signed with boot_signer and /system
+# protected by dm-verity (fsmgr_flags "verify" in the kernel DT fstab). The stock aboot
+# trusts the AOSP verity key (its built-in keystore), so these builds boot green when locked.
+$(call inherit-product, $(SRC_TARGET_DIR)/product/verity.mk)
+PRODUCT_SYSTEM_VERITY_PARTITION := /dev/block/bootdevice/by-name/system
+
 # call the proprietary setup
 $(call inherit-product-if-exists, vendor/lenovo/TBX304L/TBX304L-vendor.mk)
 
