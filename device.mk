@@ -23,7 +23,7 @@ DEVICE_PACKAGE_OVERLAYS += \
 PRODUCT_AAPT_PREF_CONFIG := mdpi
 
 # call the proprietary setup
-$(call inherit-product-if-exists, vendor/lenovo/TBX304/TBX304-vendor.mk)
+$(call inherit-product-if-exists, vendor/lenovo/TBX304L/TBX304L-vendor.mk)
 
 # Audio
 PRODUCT_COPY_FILES += \
@@ -35,7 +35,7 @@ PRODUCT_COPY_FILES += \
 
 # Init
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/rootdir/init.tbx304.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.tbx304.rc
+    $(LOCAL_PATH)/rootdir/init.tbx304l.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.tbx304l.rc
 
 # Sensors
 PRODUCT_COPY_FILES += \
@@ -51,7 +51,7 @@ PRODUCT_COPY_FILES += \
 # Sensors: the ADSP only finds the BMA255 accelerometer and the SX9310 SAR
 # sensor, plus the GPIO hall switch; no compass, gyroscope, light or proximity
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/permissions/tbx304-hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/tbx304-hardware.xml
+    $(LOCAL_PATH)/configs/permissions/tbx304l-hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/tbx304l-hardware.xml
 
 PRODUCT_ENFORCE_RRO_TARGETS := \
     framework-res

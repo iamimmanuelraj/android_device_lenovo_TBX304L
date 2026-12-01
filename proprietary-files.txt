@@ -787,6 +787,6 @@ vendor/lib/libmmcamera_hi556.so
 vendor/lib/libmmcamera_sp2509.so
 vendor/lib/libmmcamera_gc2375.so
 
-# TB-X304 Graphics firmware
+# TB-X304L Graphics firmware
 vendor/firmware/a300_pm4.fw
 vendor/firmware/a300_pfp.fw

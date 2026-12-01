@@ -14,7 +14,7 @@
 # limitations under the License.
 #
 
-DEVICE_PATH := device/lenovo/TBX304
+DEVICE_PATH := device/lenovo/TBX304L
 
 # Bootloader
 TARGET_BOOTLOADER_BOARD_NAME := msm8937
@@ -154,7 +154,7 @@ BOARD_KERNEL_PAGESIZE := 2048
 BOARD_KERNEL_TAGS_OFFSET := 0x00000100
 BOARD_RAMDISK_OFFSET := 0x01000000
 TARGET_KERNEL_ARCH := arm64
-TARGET_KERNEL_SOURCE := kernel/lenovo/TBX304
+TARGET_KERNEL_SOURCE := kernel/lenovo/TBX304L
 
 # Lights
 TARGET_PROVIDES_LIBLIGHT := true
@@ -224,9 +224,9 @@ WIFI_DRIVER_FW_PATH_AP := "ap"
 WIFI_DRIVER_FW_PATH_STA := "sta"
 WPA_SUPPLICANT_VERSION := VER_0_8_X
 
-# TB-X304
+# TB-X304L
 # Asserts
-TARGET_OTA_ASSERT_DEVICE := TB-X304L,tb_x304l,X304L,TBX304
+TARGET_OTA_ASSERT_DEVICE := TB-X304L,tb_x304l,X304L,TBX304L
 
 # Bluetooth
 BOARD_BLUETOOTH_BDROID_BUILDCFG_INCLUDE_DIR := $(DEVICE_PATH)/bluetooth
@@ -236,11 +236,11 @@ TARGET_USES_QTI_CAMERA_DEVICE := true
 TARGET_TS_MAKEUP := true
 
 # Init
-TARGET_INIT_VENDOR_LIB := libinit_lenovo_tbx304
-TARGET_RECOVERY_DEVICE_MODULES := libinit_lenovo_tbx304
+TARGET_INIT_VENDOR_LIB := libinit_lenovo_tbx304l
+TARGET_RECOVERY_DEVICE_MODULES := libinit_lenovo_tbx304l
 
 # Kernel
-TARGET_KERNEL_CONFIG := lineageos_tbx304_defconfig
+TARGET_KERNEL_CONFIG := lineageos_tbx304l_defconfig
 
 # Partitions
 BOARD_SYSTEMIMAGE_PARTITION_SIZE := 4080218112
@@ -250,4 +250,4 @@ BOARD_USERDATAIMAGE_PARTITION_SIZE := 9921059840 # 9921076224 - 16384
 TARGET_TAP_TO_WAKE_NODE := "/sys/devices/virtual/GT9110P/gt9110p/gesture"
 
 # Inherit from the proprietary version
--include vendor/lenovo/TBX304/BoardConfigVendor.mk
+-include vendor/lenovo/TBX304L/BoardConfigVendor.mk

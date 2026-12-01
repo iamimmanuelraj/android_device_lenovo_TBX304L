@@ -1,6 +1,6 @@
 [
   {
-    "repository": "android_kernel_lenovo_TBX304",
-    "target_path": "kernel/lenovo/TBX304"
+    "repository": "android_kernel_lenovo_TBX304L",
+    "target_path": "kernel/lenovo/TBX304L"
   }
 ]

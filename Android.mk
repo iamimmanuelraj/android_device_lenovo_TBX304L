@@ -25,7 +25,7 @@
 
 LOCAL_PATH := $(call my-dir)
 
-ifeq ($(TARGET_DEVICE),TBX304)
+ifeq ($(TARGET_DEVICE),TBX304L)
 
 include $(CLEAR_VARS)
 

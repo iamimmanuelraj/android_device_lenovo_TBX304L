@@ -1,6 +1,6 @@
 Copyright 2019 - The LineageOS Project
 
-Device configuration for the Lenovo Tab 4 10 LTE (TB-X304L), codename TBX304.
+Device configuration for the Lenovo Tab 4 10 LTE (TB-X304L), codename TBX304L.
 The Wi-Fi model (TB-X304F) is not supported.
 
 | Basic | Spec sheet |
@@ -15,8 +15,8 @@ The Wi-Fi model (TB-X304F) is not supported.
 
 This tree used to be split into device_lenovo_tb-common (shared with the
 TB8703, TB8704, TBX704 and TB8504) and device_lenovo_TBX304. Both are merged
-here with their history and carry only what the TB-X304 uses.
+here with their history and carry only what the TB-X304L uses.
 
 Related repositories:
-- vendor: android_vendor_lenovo_TBX304 (vendor/lenovo/TBX304)
-- kernel: android_kernel_lenovo_TBX304 (kernel/lenovo/TBX304)
+- vendor: android_vendor_lenovo_TBX304L (vendor/lenovo/TBX304L)
+- kernel: android_kernel_lenovo_TBX304L (kernel/lenovo/TBX304L)

@@ -15,4 +15,4 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/lineage_TBX304.mk
+    $(LOCAL_DIR)/lineage_TBX304L.mk

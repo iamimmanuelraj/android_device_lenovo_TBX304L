@@ -18,7 +18,7 @@
 
 set -e
 
-DEVICE=TBX304
+DEVICE=TBX304L
 VENDOR=lenovo
 
 # Load extract_utils and do some sanity checks
