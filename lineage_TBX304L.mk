@@ -39,6 +39,11 @@ $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 # Inherit device configuration
 $(call inherit-product, device/lenovo/TBX304L/device.mk)
 
+# Google apps (MindTheGapps, vendor/gapps), only for GApps builds: WITH_GMS=true
+ifeq ($(WITH_GMS),true)
+$(call inherit-product, vendor/gapps/arm64/arm64-vendor.mk)
+endif
+
 # Device identifier. This must come after all inclusions
 PRODUCT_NAME := lineage_TBX304L
 PRODUCT_DEVICE := TBX304L
