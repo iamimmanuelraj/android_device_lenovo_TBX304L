@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 The LineageOS Project
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<carrier_config_list>
+    <!-- All carriers. The TB-X304L is data-only (config_voice_capable is false), so
+         TelephonyManager reports PHONE_TYPE_NONE and Android 11 Settings cannot build the
+         preferred network type list: Settings > Network > Mobile network crashed with
+         "Not supported enabled network types". Hide that one setting; the modem keeps
+         choosing LTE/3G/2G automatically. -->
+    <carrier_config>
+        <boolean name="hide_preferred_network_type_bool" value="true" />
+    </carrier_config>
+</carrier_config_list>
