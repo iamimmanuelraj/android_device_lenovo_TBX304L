@@ -789,3 +789,21 @@ vendor/lib/libmmcamera_gc2375.so
 # TB-X304L Graphics firmware
 vendor/firmware/a300_pm4.fw
 vendor/firmware/a300_pfp.fw
+
+# Dolby (DAX2 2.5.1.6) - from TB-X304L S001018_221025_ROW
+etc/dolby/dax-default.xml|7f44747af41ef7ffb806d3722cd58a4208752920
+-vendor/app/DaxUI/DaxUI.apk|ef0b5ba5e1413f73b918668578f5b9841197064a
+vendor/bin/hw/vendor.dolby.hardware.dms@1.0-service|fc0ae08171717841c87d0c4767c7d53025427856
+vendor/etc/init/vendor.dolby.hardware.dms@1.0-service.rc|f1e9a1751edc00e9752bc66655962035f5c7932d
+vendor/lib/libdlbdapstorage.so|e58e86507163f3d77ba0c92bc819c3973c21d8d1
+vendor/lib/libdlbdsservice.so|cca472d471ba81dbf033e172b6a4dfcf1fa0aa0a
+vendor/lib/libdlbmemoryservice.so|79c860e61c3dff8749545d4c40ecdfc53039485e
+vendor/lib/soundfx/libswdap.so|ebbc22a6d68961d21e3637e19ae190a4520c7e86
+vendor/lib/vendor.dolby.hardware.dms@1.0-impl.so|2a01eebb3caccb16b707efb9cefd38531480f130
+vendor/lib/vendor.dolby.hardware.dms@1.0.so|6906be8cf35c76cfb95b70341845f219f18902fe
+vendor/lib64/libdlbdapstorage.so|0934dbd3a4a1eb0b247561b771e72d972af16512
+vendor/lib64/libdlbdsservice.so|d4186bf4878c5ff4c98047d23724576a477dc5df
+vendor/lib64/libdlbmemoryservice.so|d727a3d19ea836872a3ee099ff9f00236a27e9e6
+vendor/lib64/soundfx/libswdap.so|44b78a7eec0af1012f8aaa80da7c9823d7760f19
+vendor/lib64/vendor.dolby.hardware.dms@1.0-impl.so|5b0ce4d0cccbcef335d3c891f4e4422c7f984e0c
+vendor/lib64/vendor.dolby.hardware.dms@1.0.so|5ab5032a3a35f15c2392f44ae2877c3a6cf41c69

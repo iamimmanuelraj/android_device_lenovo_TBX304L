@@ -1,0 +1,19 @@
+# Keeps the Dolby DAX2 effect (libswdap) enabled on the global output mix,
+# like Lenovo's DolbyServiceClient did inside system_server on stock.
+# Turn Dolby off: setprop persist.audio.dolby.enable false (stops this service
+# and so removes the global effect).
+service daxenabler /system/bin/daxenabler
+    class late_start
+    user media
+    group audio media
+    disabled
+    oneshot
+
+on property:sys.boot_completed=1 && property:init.svc.dms-hal-1-0=running
+    start daxenabler
+
+on property:persist.audio.dolby.enable=false
+    stop daxenabler
+
+on property:persist.audio.dolby.enable=true && property:sys.boot_completed=1
+    start daxenabler

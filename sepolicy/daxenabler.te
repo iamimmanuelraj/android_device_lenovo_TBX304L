@@ -1,0 +1,12 @@
+# Keeps the Dolby DAP effect enabled on the global output mix
+# (on stock this ran inside system_server)
+type daxenabler, domain;
+type daxenabler_exec, exec_type, system_file_type, file_type;
+init_daemon_domain(daxenabler)
+
+binder_use(daxenabler)
+binder_call(daxenabler, audioserver)
+binder_call(audioserver, daxenabler)
+allow daxenabler audioserver_service:service_manager find;
+
+get_prop(daxenabler, audio_prop)

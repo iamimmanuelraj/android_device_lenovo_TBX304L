@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 The LineageOS Project
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- DaxUI (stock TB-X304L, targetSdk 27) uses AudioEffect.getParameter/setParameter(int, byte[])
+     and the (UUID, UUID, int, int) constructor, which are hidden APIs on Android 11. -->
+<config>
+    <hidden-api-whitelisted-app package="com.dolby.dax2appUI" />
+</config>

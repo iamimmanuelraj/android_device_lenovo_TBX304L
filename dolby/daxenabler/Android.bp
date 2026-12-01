@@ -1,0 +1,27 @@
+//
+// Copyright (C) 2026 The LineageOS Project
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_binary {
+    name: "daxenabler",
+    srcs: ["main.cpp"],
+    init_rc: ["daxenabler.rc"],
+    header_libs: [
+        "libmedia_headers",
+        "libmediametrics_headers",
+    ],
+    shared_libs: [
+        "libaudioclient",
+        "libaudiofoundation",
+        "libbinder",
+        "libcutils",
+        "liblog",
+        "libutils",
+    ],
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+}

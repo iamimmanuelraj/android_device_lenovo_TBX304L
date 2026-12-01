@@ -59,6 +59,9 @@ PRODUCT_ENFORCE_RRO_TARGETS := \
 # Device is a Tablet
 PRODUCT_CHARACTERISTICS := tablet
 
+# Dolby
+include device/lenovo/TBX304L/dolby/dolby.mk
+
 # Data-only like stock: no dialer
 PRODUCT_PACKAGES += \
     RemovePackages
