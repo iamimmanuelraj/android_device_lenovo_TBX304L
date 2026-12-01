@@ -1,0 +1,55 @@
+# persist compatibility with the stock firmware (S001018, Android 8.1).
+# Stock labels /persist with persist_file (root and loose files such as WCNSS_qcom_wlan_nv.bin), rfs_file (rfs/)
+# and rfs_shared_hlos_file (hlos_rfs/). Our Android 11 policy used mnt_vendor_file, persist_rfs_file and
+# persist_rfs_shared_hlos_file, which the 8.1 policy does not know: after LineageOS, stock could not load the WCNSS
+# NV file, the Pronto core crashed and took the kernel down. We now label persist with the stock names
+# (file_contexts) and mirror every rule our domains had on the old types (generated from the compiled policy).
+
+allow adsprpcd persist_file:dir { getattr ioctl lock open read search watch watch_reads };
+allow hal_bluetooth_qti persist_file:dir { getattr ioctl lock open read search watch watch_reads };
+allow hal_bluetooth_qti persist_file:file { getattr ioctl lock map open read watch watch_reads };
+allow hal_bluetooth_qti persist_file:lnk_file { getattr ioctl lock map open read watch watch_reads };
+allow hal_camera_default persist_file:dir { getattr ioctl lock open read search watch watch_reads };
+allow hal_graphics_composer_default persist_file:dir { search };
+allow hal_sensors_default persist_file:dir { getattr ioctl lock open read search watch watch_reads };
+allow hal_sensorscalibrate_qti_default persist_file:dir { getattr ioctl lock open read search watch watch_reads };
+allow hvdcp persist_file:dir { search };
+allow init persist_file:dir { mounton };
+allow init persist_file:lnk_file { getattr ioctl lock map open read watch watch_reads };
+allow location persist_file:dir { getattr ioctl lock open read search watch watch_reads };
+allow location rfs_shared_hlos_file:dir { getattr ioctl lock open read search watch watch_reads };
+allow location rfs_shared_hlos_file:file { append getattr ioctl lock map open read watch watch_reads write };
+allow mm-pp-daemon persist_file:dir { search };
+allow mm-qcamerad persist_file:dir { getattr ioctl lock open read search watch watch_reads };
+allow poweroffhandler persist_file:dir { getattr ioctl lock open read search watch watch_reads };
+allow qfp-daemon persist_file:dir { getattr ioctl lock open read search watch watch_reads };
+allow qfp-daemon persist_file:file { getattr ioctl lock map open read watch watch_reads };
+allow qfp-daemon persist_file:lnk_file { getattr ioctl lock map open read watch watch_reads };
+allow qti_init_shell persist_file:dir { add_name getattr ioctl lock open read remove_name search watch watch_reads write };
+allow qti_init_shell persist_file:file { append create getattr ioctl lock map open read rename setattr unlink watch watch_reads write };
+allow qti_init_shell persist_file:lnk_file { getattr ioctl lock map open read watch watch_reads };
+allow rfs_access persist_file:dir { add_name create getattr ioctl lock open read remove_name rename reparent rmdir search setattr watch watch_reads write };
+allow rfs_access rfs_file:dir { add_name create getattr ioctl lock open read remove_name rename reparent rmdir search setattr watch watch_reads write };
+allow rfs_access rfs_file:file { append create getattr ioctl lock map open read rename setattr unlink watch watch_reads write };
+allow rfs_access rfs_shared_hlos_file:dir { add_name create getattr ioctl lock open read remove_name rename reparent rmdir search setattr watch watch_reads write };
+allow rfs_access rfs_shared_hlos_file:file { append create getattr ioctl lock map open read rename setattr unlink watch watch_reads write };
+allow sec_nvm persist_file:dir { search };
+allow sensors persist_file:dir { getattr ioctl lock open read search watch watch_reads };
+allow tee persist_file:dir { getattr ioctl lock open read search watch watch_reads };
+allow time_daemon persist_file:dir { search };
+allow ueventd persist_file:dir { getattr ioctl lock open read search watch watch_reads };
+allow ueventd persist_file:file { getattr ioctl lock map open read watch watch_reads };
+allow ueventd persist_file:lnk_file { getattr ioctl lock map open read watch watch_reads };
+allow vendor_hal_factory_qti_default persist_file:dir { search };
+allow vendor_mmi persist_file:dir { getattr ioctl lock open read search watch watch_reads };
+allow vendor_qcc_trd persist_file:dir { getattr ioctl lock open read search watch watch_reads };
+allow vendor_qcc_trd rfs_shared_hlos_file:dir { add_name getattr ioctl lock open read remove_name search watch watch_reads write };
+allow vendor_qcc_trd rfs_shared_hlos_file:file { append create getattr ioctl lock map open read rename setattr unlink watch watch_reads write };
+allow vendor_vppservice persist_file:dir { search };
+allow vold persist_file:dir { getattr ioctl lock open read search watch watch_reads };
+allow wcnss_service persist_file:dir { getattr ioctl lock open read search watch watch_reads };
+allow { domain -coredomain } persist_file:lnk_file { getattr ioctl lock map open read watch watch_reads };
+
+# files rfs_access creates under the persist root keep the stock labels
+type_transition rfs_access persist_file:{ dir file } rfs_file;
+type_transition rfs_access persist_file:dir rfs_shared_hlos_file "hlos_rfs";

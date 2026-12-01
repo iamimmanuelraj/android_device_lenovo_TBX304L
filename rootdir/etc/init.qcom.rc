@@ -60,6 +60,8 @@ on init
 
 on post-fs
     chmod 0755 /sys/kernel/debug/tracing
+    # persist may carry labels from another system (stock 8.1 or an older build): set ours (= stock names)
+    restorecon_recursive /mnt/vendor/persist
 
 on early-boot
     # set RLIMIT_MEMLOCK to 64MB

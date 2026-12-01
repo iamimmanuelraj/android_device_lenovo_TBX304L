@@ -14,3 +14,8 @@
 
 # Qualcomm late-start script (init.qcom.rc service qcom-c_late-sh); unlabeled it never ran
 /(vendor|system/vendor)/bin/init\.class_late\.sh    u:object_r:qti_init_shell_exec:s0
+
+# persist: the stock firmware's type names (see persist_compat.te), so stock still reads it after LineageOS
+/mnt/vendor/persist(/.*)?                       u:object_r:persist_file:s0
+/mnt/vendor/persist/rfs(/.*)*                   u:object_r:rfs_file:s0
+/mnt/vendor/persist/hlos_rfs(/.*)*              u:object_r:rfs_shared_hlos_file:s0
