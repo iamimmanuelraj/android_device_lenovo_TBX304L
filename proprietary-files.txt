@@ -792,6 +792,8 @@ vendor/firmware/a300_pfp.fw
 
 # Dolby (DAX2 2.5.1.6) - from TB-X304L S001018_221025_ROW
 etc/dolby/dax-default.xml|7f44747af41ef7ffb806d3722cd58a4208752920
+# DaxUI.apk (stock pin below) gets classes2.dex from dolby/daxui-shim added and is
+# re-signed by the build: Android 9+ has no android.view.WindowManagerPolicy.
 -vendor/app/DaxUI/DaxUI.apk|ef0b5ba5e1413f73b918668578f5b9841197064a
 vendor/bin/hw/vendor.dolby.hardware.dms@1.0-service|fc0ae08171717841c87d0c4767c7d53025427856
 vendor/etc/init/vendor.dolby.hardware.dms@1.0-service.rc|f1e9a1751edc00e9752bc66655962035f5c7932d
