@@ -6,12 +6,11 @@
 -->
 <carrier_config_list>
     <!-- All carriers. The TB-X304L is data-only (config_voice_capable is false), so
-         TelephonyManager reports PHONE_TYPE_NONE. Android 11 Settings derives the mobile
-         network options from the phone type: with NONE it crashed building the network type
-         list ("Not supported enabled network types") and hid Access Point Names and network
-         operator selection. In world phone mode Settings shows those options without
-         depending on the phone type, and uses the full preferred network type list. -->
+         TelephonyManager reports PHONE_TYPE_NONE and Android 11 Settings cannot build the
+         4G/3G/2G list for it (Settings > Network > Mobile network crashed with "Not supported
+         enabled network types"). Hide the preferred network type: the modem stays on the stock
+         automatic mode (ro.telephony.default_network=22, LTE first, then 3G/2G). -->
     <carrier_config>
-        <boolean name="world_phone_bool" value="true" />
+        <boolean name="hide_preferred_network_type_bool" value="true" />
     </carrier_config>
 </carrier_config_list>
