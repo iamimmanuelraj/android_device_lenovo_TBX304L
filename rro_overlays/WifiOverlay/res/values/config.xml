@@ -8,4 +8,10 @@
     <!-- Default hotspot name (Android appends _<random number>), like the
          device name in Settings instead of AOSP's "AndroidAP" -->
     <string name="wifi_tether_configure_ssid_default" translatable="false">Lenovo TB-X304L</string>
+
+    <!-- The prima (WCN36xx) driver cannot do WPA3-SAE. Without this the framework
+         upgrades saved WPA2 networks to SAE on WPA2/WPA3 transition-mode APs and
+         every connection fails ("Failed to select authenticated key management
+         type"); keep using WPA2-PSK there. -->
+    <bool name="config_wifiSaeUpgradeEnabled">false</bool>
 </resources>
