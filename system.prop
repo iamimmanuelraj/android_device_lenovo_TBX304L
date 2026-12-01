@@ -1,0 +1,4 @@
+# Show "OEM unlocking" in Developer options. The switch is stored in the config partition
+# (ro.frp.pst), which the bootloader reads as get_unlock_ability: it must be on before the
+# bootloader is ever locked, or unlocking again is refused.
+ro.oem_unlock_supported=1
