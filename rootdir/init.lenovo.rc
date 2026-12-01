@@ -27,8 +27,6 @@
 #
 #
 
-import /vendor/etc/init/hw/init.device.rc
-
 on post-fs
     # Set permissions for persist partition
     mkdir /mnt/vendor/persist/bluetooth 0770 bluetooth bluetooth
@@ -38,9 +36,6 @@ on post-fs
 
 on post-fs-data
     mkdir /data/misc/hbtp 0750 system system
-
-    # Create folder for fingerprint ta
-    mkdir /data/fingerprint 0770 root system
 
 #Create legacy folder for mm-qcamera-daemon
     mkdir /data/vendor/qcam 0770 camera camera
